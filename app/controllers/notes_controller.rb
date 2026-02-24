@@ -28,7 +28,7 @@ class NotesController < ApplicationController
         format.html { redirect_to @note, notice: "Note was successfully created." }
         format.json { render :show, status: :created, location: @note }
       else
-        format.html { render :index, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @note.errors, status: :unprocessable_entity }
       end
     end
@@ -37,7 +37,7 @@ class NotesController < ApplicationController
   # PATCH/PUT /notes/1 or /notes/1.json
   def update
     respond_to do |format|
-      if @note.update
+      if @note.update(note_params)
         format.html { redirect_to @note, notice: "Note was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @note }
       else
@@ -60,11 +60,11 @@ class NotesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_note
-      @note = Note.find(params.expect(:id))
+      @note = Note.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def note_params
-      params.expect(note: [ :title, :body ])
+      params.require(:note).permit(:title, :body)
     end
 end
